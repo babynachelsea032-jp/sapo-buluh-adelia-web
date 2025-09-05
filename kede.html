@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAPO BULUH ADELIA</title>
+    <style>
+        /* Gaya untuk body (latar belakang dan tata letak) */
+        body {
+            background-color: #101010;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: #000000;
+            text-align: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Gaya untuk judul utama */
+        .judul {
+            font-size: 5em;
+            font-weight: bold;
+            font-style: oblique;
+            background: linear-gradient(90deg, #FFFF00, #FFFFFF, #c50cb6, #00FF00, #FFC0CB, #00BFFF, #ff002b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 400% auto;
+            white-space: nowrap;
+            animation: slide-judul 8s linear infinite, color-shift 5s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        /* Gaya untuk kontainer informasi */
+        .info-container {
+            background-color: #fcbaf3;
+            border: 2px solid #000000;
+            padding: 20px;
+            border-radius: 10px;
+            color: #000000;
+            font-size: 1.em;
+            font-family: inherit;
+            text-align: left;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s ease-in-out;
+            cursor: default;
+        }
+
+        /* Efek glow saat kursor berada di atas kontainer */
+        .info-container:hover {
+            box-shadow: 0 0 15px 5px #c8599c;
+        }
+
+        /* Gaya untuk tautan di dalam kontainer info */
+        .info-container a {
+            text-decoration: none;
+            color: inherit;
+            font-weight: bold;
+        }
+
+        /* Gaya untuk tombol "MENU" dengan animasi latar belakang */
+        .menu-button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out;
+            animation: menu-background-color-change 2s infinite;
+        }
+        /* Efek glow saat kursor berada di atas kontainer */
+        .menu-button:hover{
+            box-shadow: 0 0 15px 5px #ffffff;
+        }
+
+        /* Gaya untuk tombol "Order Now" */
+        .order-button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out;
+            animation: order-background-color-change 2s infinite;
+        }
+        /* Efek glow saat kursor berada di atas kontainer */
+        .order-button:hover {
+            box-shadow: 0 0 15px 5px #ffffff;
+        }
+        .menu-button:hover,
+        .order-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Gaya untuk galeri foto dengan grid */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: rgba(25, 25, 25, 0.361);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 1000px;
+        }
+
+        /* Gaya untuk setiap item di galeri (gambar + teks) */
+        .photo-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-gallery img {
+            width: 200px;
+            height: 120px; /* Diubah menjadi 120px */
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(69, 67, 67, 0);
+            margin-bottom: 5px;
+        }
+
+        /* Efek glow saat kursor berada di atas item foto */
+        .photo-item:hover {
+            box-shadow: 0 0 15px 5px #dd6ccc;
+        }
+
+        /* Untuk layar yang lebih kecil */
+        @media (max-width: 768px) {
+            .photo-gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .photo-gallery img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Gaya untuk teks deskripsi di bawah foto */
+        .photo-description {
+            font-size: 0.9em;
+            text-align: center;
+            color: #ffffff;
+            word-wrap: break-word;
+        }
+
+        /* Definisi animasi untuk menggeser judul */
+        @keyframes slide-judul {
+            from {
+                transform: translateX(200vw);
+            }
+            to {
+                transform: translateX(-200vw);
+            }
+        }
+
+        /* Definisi animasi untuk menggeser warna gradasi */
+        @keyframes color-shift {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Animasi untuk teks "Terima kasih telah berkunjung!" */
+        .pengucapan {
+            font-size: 1.5em;
+            font-weight: bold;
+            animation: color-change-p 2s infinite;
+        }
+
+        @keyframes color-change-p {
+            0% {
+                color: #ff0000;
+            }
+            25% {
+                color: #ff79eb;
+            }
+            50% {
+                color: #02e1f6;
+            }
+            75% {
+                color: #ffff00;
+            }
+            100% {
+                color: #79da73;
+            }
+        }
+
+        /* Mengatur warna teks di dalam tombol agar tetap putih */
+        .pesanan {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        /* Animasi untuk latar belakang tombol "MENU" agar berganti-ganti warna */
+        @keyframes menu-background-color-change {
+            0% {
+                background-color: #8400ff;
+            }
+            25% {
+                background-color: #00b3ff;
+            }
+            50% {
+                background-color: #ffeb3b;
+            }
+            75% {
+                background-color: #4caf50;
+            }
+            100% {
+                background-color: #ff00aa;
+            }
+        }
+
+        /* Animasi untuk latar belakang tombol "Order Now!" agar berganti-ganti warna */
+        @keyframes order-background-color-change {
+            0% {
+                background-color: #ff0000;
+            }
+            25% {
+                background-color: #00b3ff;
+            }
+            50% {
+                background-color: #ffeb3b;
+            }
+            70% {
+                background-color: #4caf50;
+            }
+            100% {
+                background-color: #ff0000;
+            }
+        }
+
+        .profil-area {
+            margin-bottom: 20px;
+            background-color: #ea99e3;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .wa-area{
+            transition: transform 0.2s ease-in-out;
+        }
+        .hubungi{
+            background-color: #fcbaf3;
+            border: 2px solid #000000;
+            padding: 15px;
+            border-radius: 10px;
+            color: #000000;
+            font-size: 1em;
+            font-family: inherit;
+            text-align: left;
+            margin-bottom: 10px;
+            transition: box-shadow 0.3s ease-in-out;
+            cursor: default;
+        }
+        /* Efek glow saat kursor berada di atas kontainer */
+        .hubungi:hover {
+            box-shadow: 0 0 15px 5px #c8599c;
+        }
+        .photo-minuman img {
+            width: 150px;
+            height: 200px; /* Diubah menjadi 120px */
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(69, 67, 67, 0);
+            margin-bottom: 5px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="profil-area">
+        <img src="Screenshot 2025-09-01 131055.png" width="300px" height="330px" alt="Profil Sapo Buluh Adelia">
+    </div>
+    <h1 class="judul">SAPO BULUH ADELIA</h1>
+    <div class="info-container">
+        <p><b>Nama Warung Nasi:</b>Sapo Buluh Adelia</p>
+        <p><b>Nama Pemilik:</b> MARULI SITEPU & LESTARI SINGARIMBUN</p>
+        <p><b>Alamat :</b> Sumatera Utara, Kabupaten Karo, Kec. Tiganderket, Kampung Jandi Meriah, Terong Peren</p>
+        <p>CABANG 1 =></p>
+        <p><b>Alamat :</b> Jl. Jamin Ginting, Kabupaten Karo. Ketaren Kabanjahe.Di dekat dinas sosial tenaga kerja.</p>
+        <p><b>Jenis Makanan:</b> Halal</p>
+        <p><b>Layanan:</b>Ambil langsung/Di antar ke wilayah tertentu dengan total pesanan sebesar Rp.150.000,-.</p>
+        
+        <p><a href="https://www.facebook.com/share/1ED5CsBRh2/" target="_blank" rel="noopener noreferrer">Facebook Sapo Buluh Adelia</a></p>
+        <p><a href="https://www.facebook.com/profile.php?id=61564855258001&mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer">Facebook Pak Maruli</a></p>
+        <p><a href="https://www.instagram.com/chelsea_ajh__?igsh=MTFtb296eXVnZTNzeg==" target="_blank" rel="noopener noreferrer">Instagram Ibu Tari</a></p>
+        <p><a href="https://www.instagram.com/sitepumaruli?igsh=MWliYnR6dm5iemdhdw==" target="_blank" rel="noopener noreferrer">Instagram Pak Maruli</a></p>
+        <p><a href="https://www.tiktok.com/@sapobuluhadelia?_t=ZS-8zCOGazHVif&_r=1" target="_blank" rel="noopener noreferrer">TikTok Sapo Buluh Adelia 1</a></p>
+        <p><a href="https://www.tiktok.com/@cateringdanlesehan?_t=ZS-8zCO3WUXN0T&_r=1" target="_blank" rel="noopener noreferrer">TikTok Sapo Buluh Adelia 2</a></p>
+        
+        <p><b>Request Menu:</b> Hubungi kami/Langsung Klik Order</p>
+        <div class="hubungi">
+            <div class="wa-area">
+                <p><strong>Hubungi Ibu Tari:</strong> <a href="https://wa.me/6281328301682?text=HALO%20ADMIN%20SAPO%20BULUH%20ADELIA" target="_blank" rel="noopener noreferrer">+62 813-2830-1682</a></p>
+                <p><strong>Hubungi Pak Maruli:</strong> <a href="https://wa.me/6281269564891?text=HALO%20ADMIN%20SAPO%20BULUH%20ADELIA" target="_blank" rel="noopener noreferrer">+62 812-6956-4891</a></p>
+            </div>
+        </div>
+        
+        <p style="color: #ff002b;">KETERANGAN !</p>
+        <hr>
+        <ul>
+            <li>Klik saja nama facebook/instagram sapo buluh adelia atau no telfon yang sudah ada di atas,setelah di klik maka akan otomatis beralih sesuai seperti yang anda klik.</i>
+            <li>Untuk kembali ke halaman chatering klik saja tombol yang ada di atas "Terima kasih telah berkunjung!".</i>
+            <li>Sebelum ke lokasi lebih baik tanyakan kepada kami terlebih dahulu ketersediaan bahan yang ingin anda pesan.</i>
+        <p>English :</p>
+            <li>Just click on the facebook/instagram name sapo buluh adelia or the phone number listed above, after clicking it will automatically switch according to what you click.</i>
+            <li>To return to the chat page, just click the button above "Thank you for visiting!".</i>
+            <li>Before going to the location, it is better to ask us first about the availability of the materials you want to order.</i><br>
+        </ul>
+        <br>
+    </div>
+    
+    <button class="menu-button">
+        <p class="hidangan"><b>MENU</b></p>
+    </button>
+    <div id="photo-gallery" class="photo-gallery">
+        <div class="photo-item">
+            <img src="bebk goreng.jpg" alt="Rendang">
+            <p class="photo-description"><strong>BEBEK GORENG MADURA</strong><br>hidangan daging bebek khas madura yang dimasak dengan rempah-rempah yang gurih dan lezat.</p>
+        </div>
+        <div class="photo-item">
+            <img src="rica-rica-bebek.jpg" alt="Bebek rica rica">
+            <p class="photo-description"><strong>BEBEK RICA RICA</strong><br> tantang lidahmu dengan pedasnya bumbu rica-rica yang otentik, berpadu dengan kelembutan daging bebek pilihan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="asam manis.jpeg" alt="BEBEK ASAM MANIS">
+            <p class="photo-description"><strong>BEBEK ASAM MANIS</strong><br> daging bebek yang empuk dan renyah berpadu sempurna dengan saus asam manis yang segar dan kaya rasa, pengalaman makan yang tak terlupakan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="ayam bakr.jpg" alt="Manu chatering">
+            <p class="photo-description"><strong>AYAM BAKAR</strong><br> nikmati setiap suapan daging ayam bakar yang lembut dengan cita rasa manis, gurih, dan sentuhan pedas yang pas.</p>
+        </div>
+        <div class="photo-item">
+            <img src="ayam kedee.jpg" alt="Ayam Goreng">
+            <p class="photo-description"><strong>AYAM GORENG</strong><br> rasakan kenikmatan klasik ayam goreng, disajikan hangat dengan tekstur yang renyah dan bumbu yang gurih.</p>
+        </div>
+        <div class="photo-item">
+            <img src="ayam saus pdng2.jpg" alt="Ayam Gulai">
+            <p class="photo-description"><strong>AYAM SAUS PADANG</strong><br> ayam empuk yang dilumuri saus Padang kental dengan aroma rempah yang kuat, siap menggoyang lidahmu.</p>
+        </div>
+        
+        <div class="photo-item">
+            <img src="ayam saus tiram.jpeg" alt="Menu Catering">
+            <p class="photo-description"><strong>AYAM SAUS TIRAM</strong><br> hidangan yang terkenal dengan perpaduan rasa manis dan gurih, dengan kuah kental yang kaya akan rempah.</p>
+        </div> 
+        <div class="photo-item">
+            <img src="ayam rica rica.jpg" alt="Hidangan Pesta">
+            <p class="photo-description"><strong>AYAM RICA RICA</strong><br> siap-siap ketagihan! Ayam rica-rica dengan bumbu pedas yang meresap sempurna, dijamin bikin makan tambah nikmat.</p>
+        </div> 
+        <div class="photo-item">
+            <img src="hijau.jpeg" alt="Catering">
+            <p class="photo-description"><strong>AYAM SAMBAL HIJAU</strong><br> ayam sambal hijau, perpaduan sempurna untuk pecinta pedas. Rasanya gurih, aromanya menggoda, dan dijamin bikin nambah nasi!</p>
+        </div>
+        <div class="photo-item">
+            <img src="tauco.jpg" alt="Kentang Buncis">
+            <p class="photo-description"><strong>NILA TAUCO</strong><br> rasakan sensasi rasa gurih dan sedikit asam dari tauco, membalut kelezatan daging ikan nila yang lembut dan segar.</p>
+        </div>
+        <div class="photo-item">
+            <img src="nila kede bakar.jpg" alt=" Catering">
+            <p class="photo-description"><strong>NILA BAKAR</strong><br> daging ikan nila yang lembut, dibalut bumbu rempah kaya rasa, dibakar hingga menghasilkan aroma yang memikat dan rasa yang tak terlupakan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="nila goreng.jpeg" alt="Ayam Lemang">
+            <p class="photo-description"><strong>NILA GORENG</strong><br> crispy-nya bikin jatuh cinta! Nikmati nila goreng dengan kerenyahan yang tak tertandingi dan bumbu yang meresap sempurna</p>
+        </div>
+        <div class="photo-item">
+            <img src="nila sus pdg kede.jpg" alt="Menu Catering">
+            <p class="photo-description"><strong>NILA SAUS PADANG</strong><br> perpaduan ikan nila yang digoreng garing lalu disiram saus Padang yang kental, dijamin bikin makanmu makin berselera.</p>
+        </div>
+        <div class="photo-item">
+            <img src="nila asam manis.webp" alt="Menu Catering">
+            <p class="photo-description"><strong>NILA ASAM MANIS</strong><br> lezatnya ikan nila, segarnya saus asam manis. Hidangan istimewa yang siap memanjakan lidah dan bikin makan jadi lebih seru!</p>
+        </div>  
+        <div class="photo-item">
+            <img src="nila saus tiram1.jpg" alt="Kentang Buncis">
+            <p class="photo-description"><strong>NILA SAUS TIRAM</strong><br> nikmati setiap gigitan nila saus tiram yang kaya akan rasa manis, gurih, dan sedikit asin yang pas di lidah.
+        </div>
+        <div class="photo-item">
+            <img src="nila tauco.jpg" alt="Kentang Buncis">
+            <p class="photo-description"><strong>NILA TAUCO</strong><br> cicipi Nila Tauco istimewa kami, perpaduan sempurna antara daging ikan segar dan bumbu tauco pilihan yang tak terlupakan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="mihun grng.jpg" alt="Bulgad">
+            <p class="photo-description"><strong>MIHUN GORENG</strong><br> tak ada yang bisa menolak kelezatan mihun goreng spesial ini! Gurihnya pas, lezatnya tuntas.</p>
+        </div>
+        <div class="photo-item">
+            <img src="mihun kuah.jpg" alt="Ropah">
+            <p class="photo-description"><strong>MIHUN KUAH</strong><br> hangatnya bikin nyaman! Cicipi Mihun Kuah spesial dengan kuah kaldu yang pekat dan rasa yang tak terlupakan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="indomie grng.jpg" alt="Sapo">
+            <p class="photo-description"><strong>INDOMIE GORENG</strong><br> mie kenyal dengan paduan bumbu rahasia yang gurih, disajikan dengan kerenyahan bawang goreng yang tak tertandingi.</p>
+        </div> 
+        <div class="photo-item">
+            <img src="indomie kuah.jpg" alt="Menu Catering">
+            <p class="photo-description"><strong>INDOMIE KUAH</strong><br> gundur(labu air) adalah menu pelengkap yang sering disajikan dengan hidangan utama.</p>
+        </div>
+        <div class="photo-item">
+            <img src="kwitaw grng.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>KWETIAW GORENG</strong><br> setiap suapan adalah pengalaman rasa yang tak terlupakan. Kwetiau lembut, isian melimpah, dan bumbu yang meresap sempurna.</p>
+        </div>
+        <div class="photo-item">
+            <img src="bakso.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>BAKSO</strong><br> bakso kami bukan sekadar makanan, tapi sebuah pengalaman rasa yang bikin kamu ingin nambah lagi!</p>
+        </div>
+        <div class="photo-item">
+            <img src="mpangsitgrng.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>PANGSIT GORENG</strong><br> hidangan favorit yang tak pernah salah! Mie Pangsit Goreng dengan rasa gurih yang meresap sempurna, dijamin bikin kamu ketagihan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="mie ayam.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>MIE AYAM</strong><br> rasakan kelezatan mie kenyal yang disiram kuah gurih, berpadu dengan potongan ayam berbumbu yang melimpah dan renyah.</p>
+        </div>
+        <div class="photo-item">
+            <img src="MISOP.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>MISOP</strong><br> rasakan pengalaman makan yang tak terlupakan. Mulai dari aroma kuah kaldu yang otentik, mi yang kenyal, hingga taburan bawang goreng yang renyah di setiap suapan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="capcai.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>CAPCAY</strong><br> kelezatan yang tak hanya memanjakan lidah, tapi juga mata. Perpaduan aneka sayuran segar yang renyah berpadu dengan bumbu gurih yang meresap sempurna.</p>
+        </div>
+        <div class="photo-item">
+            <img src="jus alpukat.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>JUS ALPUKAT</strong><br> camilan sehat yang mengenyangkan, jus alpukat solusinya.</p>
+        </div>
+        <div class="photo-item">
+            <img src="jus nanas.jpeg" alt="Makanan Halal">
+            <p class="photo-description"><strong>JUS NANAS</strong><br> nikmati kelezatan tropis yang menyegarkan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="jus terong.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>JUS TERONG BELANDA</strong><br> rasakan manfaat sehat dari jus yang kaya vitamin C dan serat.</p>
+        </div>
+        <div class="photo-item">
+            <img src="jus wortel.jpeg" alt="Makanan Halal">
+            <p class="photo-description"><strong>JUS WORTEL</strong><br> teguk kebaikan alam dan rasakan manfaatnya!</p>
+        </div>
+        
+        <div class="photo-item">
+            <img src="jus mangga.webp" alt="Makanan Halal">
+            <p class="photo-description"><strong>JUS MANGGA</strong><br> manjakan diri Anda dengan kesegaran alami yang bikin ketagihan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="jus naga.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>JUS NAGA</strong><br> segelas jus naga dingin, bikin hari makin cerah.</p>
+        </div>
+        
+        <div class="photo-item">
+            <img src="jus markisah.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>JUS MARKISAH</strong><br> rasakan sensasi kecut dan manis yang bikin semangat!</p>
+        </div>
+        <div class="photo-item">
+            <img src="jus jeruk.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>JUS JERUK</strong><br> segelas vitamin C murni yang menyegarkan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="es teh manis dingin.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>TEH MANIS DINGIN</strong><br> manisnya pas, sejuknya sampai ke tenggorokan.</p>
+        </div>
+        <div class="photo-item">
+            <img src="manis panas.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>TEH MANIS</strong><br> minuman klasik yang selalu bisa diandalkan untuk segarkan hati dan pikiran.</p>
+        </div>
+        
+        <div class="photo-item">
+            <img src="beng beng.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>DRINK BENG-BENG</strong><br> rasakan manis dan kaya rasa cokelat beng beng yang lumer di mulut.</p>
+        </div>
+        <div class="photo-item">
+            <img src="chocolatos.jpeg" alt="Makanan Halal">
+            <p class="photo-description"><strong>CHOCOLATOS</strong><br> Manjakan diri Anda dengan chocolatos coklat yang nikmat dan bikin bahagia.</p>
+        </div>
+        <div class="photo-item">
+            <img src="luak coffie.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>LUAK COFFIE</strong><br> nikmati Kopi Luwak. Proses yang tak terbayangkan, menghasilkan secangkir kopi dengan kelembutan yang tak tertandingi.</p>
+        </div>
+        <div class="photo-item">
+            <img src="capucino.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>INDOCAFE CAPUCINO</strong><br> tidak perlu barista! Indocafe Cappuccino hadir dengan foam creamy instan dan kenikmatan rasa yang siap menghangatkan harimu.</p>
+        </div>
+        <div class="photo-item">
+            <img src="pop ice.jpg" alt="Makanan Halal">
+            <p class="photo-description"><strong>POP ICE</strong><br> pilih rasa favoritmu dan nikmati kesegarannya!</p>
+        </div>
+    </div>
+    <br>
+    <button class="order-button">
+        <a href="https://wa.me/6281328301682?text=HALO%20ADMIN%20SAPO%20BULUH%20ADELIA" target="_blank" rel="noopener noreferrer">
+            <p class="pesanan">Click <br> Order Now !!!</p>
+        </a>
+    </button>
+    <br>
+   
+    <div class="profil-area">
+        <img src="Screenshot 2025-09-01 130413.png" width="300px" height="400px" alt="Profil Sapo Buluh Adelia 2">
+    </div> 
+    <button class="menu-button">
+        <p class="hidangan"><a href="index.html"><b>CHATERING</b></a>
+    </button>
+    <p class="pengucapan">Terima kasih telah berkunjung!</p>
+    
+</body>
+</html>
